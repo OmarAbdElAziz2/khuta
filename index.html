@@ -147,15 +147,14 @@
       <div class="hero-visual reveal" data-reveal style="--d:.18s">
         <div class="stage" id="heroStage">
           <span class="stage-glow" aria-hidden="true"></span>
-          <picture class="stage-poster" id="heroPoster">
-            <source type="image/avif" srcset="assets/img/cube/poster-640.avif 640w, assets/img/cube/poster-940.avif 940w" sizes="(max-width:860px) 88vw, 40vw">
-            <source type="image/webp" srcset="assets/img/cube/poster-640.webp 640w, assets/img/cube/poster-940.webp 940w" sizes="(max-width:860px) 88vw, 40vw">
-            <img src="assets/img/cube/poster-940.jpg" width="940" height="940"
-                 alt="مكعب من أعمال خطة: تغليف عناية بالبشرة، حلويات شرقية، عطر، وفريق الاستوديو"
-                 data-alt-ar="مكعب من أعمال خطة: تغليف عناية بالبشرة، حلويات شرقية، عطر، وفريق الاستوديو"
-                 data-alt-en="A cube of Khuta work: skincare packaging, Middle Eastern sweets, fragrance, and the studio team"
-                 fetchpriority="high" decoding="async">
-          </picture>
+          <video class="stage-poster" id="heroVideo" muted loop playsinline autoplay disablepictureinpicture preload="none"
+                 poster="assets/img/cube/poster-940.jpg" tabindex="-1"
+                 aria-label="مكعب مغلّف بهوية خطة: بطاقات مطبوعات على وجه، ونمط أخضر بخطوط قطرية على وجه آخر"
+                 data-alt-ar="مكعب مغلّف بهوية خطة: بطاقات مطبوعات على وجه، ونمط أخضر بخطوط قطرية على وجه آخر"
+                 data-alt-en="A box wrapped in Khuta's identity: printed collateral on one face, a lime striped pattern on another">
+            <source src="assets/video/hero-loop.webm" type="video/webm">
+            <source src="assets/video/hero-loop.mp4" type="video/mp4">
+          </video>
           <canvas id="heroCanvas" aria-hidden="true"></canvas>
 
         </div>

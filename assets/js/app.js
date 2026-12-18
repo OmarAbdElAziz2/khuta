@@ -341,63 +341,82 @@
     sections.forEach(function (s) { io.observe(s); });
   }
 
-  /* ---------------- hero 3D: poster first, scene only when it is worth it ---------------- */
+  /* ---------------- hero: a rendered loop, and the live scene only on touch ----------------
+     The hero object moves on its own and only answers a touch, so it ships as a
+     pre-rendered six second loop (mp4/webm, first frame is the poster). three.js
+     is fetched only when someone actually touches the object, and the video keeps
+     playing underneath until the live scene has drawn and crossfaded over it, so
+     there is no flash of poster at the moment of the handover. */
   function initHero3d() {
     var stage = $('#heroStage');
     if (!stage) return;
+    var video = $('#heroVideo');
+    if (reduced) return;                                   // poster only, no motion at all
 
     var conn = navigator.connection || {};
     var mem = navigator.deviceMemory || 4;
     var lowPower = mem <= 1 || conn.saveData === true ||
       conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g';
-    if (reduced || lowPower) return;                       // the poster stays
     window.__hero3dTight = mem <= 2;                       // small device: render at 1x
 
-    var mod = null;
-    var requested = false;
-    var allowed = false;   // first paint is done and the browser is idle
-    var inView = false;
+    function whenIdle(fn) {
+      if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: 1600 });
+      else setTimeout(fn, 700);
+    }
 
-    function load() {
-      if (requested || !allowed) return;
-      requested = true;
+    var started = false;
+    function play() {
+      if (!video || started) return;
+      started = true;
+      video.play().catch(function () { /* the poster is frame one, nothing lost */ });
+    }
+
+    /* the loop is fetched after the page has painted and gone idle, never before */
+    if (document.readyState === 'complete') whenIdle(play);
+    else window.addEventListener('load', function () { whenIdle(play); }, { once: true });
+
+    /* pause the loop when the hero is off screen */
+    if ('IntersectionObserver' in window && video) {
+      new IntersectionObserver(function (entries) {
+        var vis = entries[0].isIntersecting;
+        if (!vis) { try { video.pause(); } catch (e) {} }
+        else if (started) { video.play().catch(function () {}); }
+      }, { rootMargin: '200px' }).observe(stage);
+    }
+
+    if (lowPower) return;                                  // weak or metered: the loop is the hero
+
+    var mod = null;
+    var upgrading = false;
+
+    function upgrade() {
+      if (upgrading || mod) return;
+      upgrading = true;
       import('./hero3d.js').then(function (m) {
         mod = m;
+        m.start();                                         // first live frame draws under the video
         stage.classList.add('is-live');
-        if (inView) m.start();
-      }).catch(function () { /* poster is the page */ });
+        setTimeout(function () {                            // crossfade done: the video can stop
+          if (video) { try { video.pause(); } catch (e) {} }
+        }, 700);
+      }).catch(function () { upgrading = false; });        // the loop stays the hero
     }
 
-    function consider() {
-      if (!allowed) return;
-      if (inView) { if (mod) mod.start(); else load(); }
-      else if (mod) mod.stop();
-    }
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      upgrade();
+    }, { passive: true });
+    stage.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); upgrade(); }
+    });
+    if (!stage.hasAttribute('tabindex')) stage.setAttribute('tabindex', '0');
 
-    /* The hero is above the fold, so an observer alone would fetch three.js while
-       the browser is still painting. Nothing is lost by waiting: the poster is
-       already the hero until the scene is ready. */
-    function allow() {
-      allowed = true;
-      consider();
-    }
-
-    function whenIdle() {
-      if ('requestIdleCallback' in window) requestIdleCallback(allow, { timeout: 1600 });
-      else setTimeout(allow, 700);
-    }
-
-    if (document.readyState === 'complete') whenIdle();
-    else window.addEventListener('load', whenIdle, { once: true });
-
+    /* off screen: stop the live scene so it costs nothing */
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
-        inView = entries[0].isIntersecting;
-        stage.dataset.inview = inView ? '1' : '0';
-        consider();
+        var vis = entries[0].isIntersecting;
+        if (mod) { if (vis) mod.start(); else mod.stop(); }
       }, { rootMargin: '300px' }).observe(stage);
-    } else {
-      inView = true;
     }
   }
 
