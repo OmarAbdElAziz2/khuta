@@ -6,6 +6,15 @@ clean English switch. Near-black with a green glow, editorial layout.
 Static front end (no build step, no framework, no runtime dependencies) plus an
 Express router and Mongoose models in `server/` for the shared Node service.
 
+Depth comes from layered photography: two frames in the hero that tilt to the
+pointer on a mouse and drift on scroll, all with CSS transforms. No WebGL, no 3D
+engine, nothing to download before the first paint. Reduced-motion and
+coarse-pointer devices get the still composition.
+
+Photography is Pexels, self-hosted, in AVIF/WebP/JPEG at two widths, with the
+full credits in `IMAGES.md`. Fonts are self-hosted and subset to Arabic plus
+basic Latin.
+
 ## Run it
 
 ```bash
@@ -23,6 +32,7 @@ assets/js/data.js             services, work, process, stats, quotes, budgets + 
 assets/js/api.js              data layer: API reads, contact write, offline queue
 assets/js/app.js              rendering, i18n, motion, modal, form
 assets/img/                   logo mark, favicon, icons, og image
+assets/img/photos/            real photography, two widths x AVIF/WebP/JPEG (see IMAGES.md)
 server/khuta.js               Express router + Mongoose models (deliverable for the API)
 server/INTEGRATION.md         how to mount it
 ```

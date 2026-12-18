@@ -64,6 +64,10 @@
     if (desc) desc.setAttribute('content', en
       ? 'Khuta is a brand and marketing agency in Cairo: brand strategy, visual identity, content, performance media and digital products.'
       : 'خطة وكالة علامات وتسويق في القاهرة: استراتيجية العلامة، الهوية البصرية، المحتوى، الإعلانات، والمواقع. من الاستراتيجية إلى آخر بكسل.');
+    $$('img[data-alt-ar]').forEach(function (img) {
+      var alt = en ? img.getAttribute('data-alt-en') : img.getAttribute('data-alt-ar');
+      if (alt) img.setAttribute('alt', alt);
+    });
     var toggle = $('#langToggle');
     if (toggle) {
       toggle.setAttribute('aria-label', en ? 'التبديل إلى العربية' : 'Switch to English');
@@ -80,69 +84,15 @@
   }
 
   /* ---------------- cover art ---------------- */
-  function hash(str) {
-    var h = 2166136261;
-    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
-    return function () { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return Math.abs(h % 1000) / 1000; };
-  }
-
-  function coverSVG(p) {
-    var id = 'cv-' + p.slug;
-    var c1 = p.c1 || '#c6ff4f';
-    var c2 = p.c2 || '#12a04b';
-    var rnd = hash(p.slug + p.pattern);
-    var art = '';
-    var i;
-
-    if (p.pattern === 'orb') {
-      art += '<circle cx="400" cy="240" r="230" fill="' + c1 + '" opacity=".07"/>';
-      for (i = 0; i < 4; i++) {
-        art += '<circle cx="400" cy="240" r="' + (110 + i * 52) + '" fill="none" stroke="' + c2 + '" stroke-opacity="' + (0.3 - i * 0.05) + '" stroke-width="1"/>';
-      }
-      art += '<circle cx="400" cy="240" r="86" fill="' + c1 + '" opacity=".16"/>';
-    } else if (p.pattern === 'frame') {
-      for (i = 0; i < 5; i++) {
-        var s = 300 - i * 46;
-        art += '<rect x="' + (400 - s / 2) + '" y="' + (240 - s / 2) + '" width="' + s + '" height="' + s +
-          '" rx="26" fill="none" stroke="' + (i % 2 ? c2 : c1) + '" stroke-opacity="' + (0.34 - i * 0.05) +
-          '" stroke-width="1.2" transform="rotate(' + (-12 + i * 6) + ' 400 240)"/>';
-      }
-    } else if (p.pattern === 'stripes') {
-      for (i = 0; i < 9; i++) {
-        art += '<rect x="' + (-120 + i * 118) + '" y="-120" width="' + (26 + (i % 3) * 16) + '" height="820" fill="' + (i % 2 ? c2 : c1) +
-          '" opacity="' + (0.06 + (i % 4) * 0.035) + '" transform="rotate(-18 400 240)"/>';
-      }
-    } else if (p.pattern === 'grid') {
-      art += '<pattern id="' + id + '-dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="' + c1 + '" opacity=".28"/></pattern>';
-      art += '<rect width="800" height="550" fill="url(#' + id + '-dots)"/>';
-      art += '<circle cx="560" cy="180" r="120" fill="' + c1 + '" opacity=".12"/>';
-      art += '<circle cx="560" cy="180" r="120" fill="none" stroke="' + c1 + '" stroke-opacity=".45" stroke-width="1.4"/>';
-      art += '<rect x="140" y="300" width="200" height="200" rx="20" fill="none" stroke="' + c2 + '" stroke-opacity=".5"/>';
-    } else if (p.pattern === 'wave') {
-      for (i = 0; i < 5; i++) {
-        var y = 150 + i * 44;
-        art += '<path d="M-40 ' + y + ' C 180 ' + (y - 80) + ', 320 ' + (y + 90) + ', 480 ' + (y - 10) + ' S 760 ' + (y + 70) + ', 860 ' + (y - 30) +
-          '" fill="none" stroke="' + (i % 2 ? c2 : c1) + '" stroke-opacity="' + (0.3 - i * 0.04) + '" stroke-width="1.4"/>';
-      }
-    } else {
-      for (i = 0; i < 14; i++) {
-        var h = 40 + rnd() * 300;
-        art += '<rect x="' + (86 + i * 48) + '" y="' + (400 - h) + '" width="7" height="' + h + '" rx="3.5" fill="' + (i % 3 ? c2 : c1) +
-          '" opacity="' + (0.14 + rnd() * 0.28) + '"/>';
-      }
-    }
-
-    return '<svg viewBox="0 0 800 550" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + esc(p.client) + '">' +
-      '<defs>' +
-      '<linearGradient id="' + id + '-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b100d"/><stop offset="1" stop-color="#050806"/></linearGradient>' +
-      '<radialGradient id="' + id + '-glow" cx="30%" cy="18%" r="85%"><stop offset="0" stop-color="' + c1 + '" stop-opacity=".16"/><stop offset="1" stop-color="' + c1 + '" stop-opacity="0"/></radialGradient>' +
-      '</defs>' +
-      '<rect width="800" height="550" fill="url(#' + id + '-bg)"/>' +
-      '<rect width="800" height="550" fill="url(#' + id + '-glow)"/>' +
-      art +
-      '<text x="400" y="308" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="112" font-weight="800" fill="' + c1 + '" fill-opacity=".94">' + esc(p.client) + '</text>' +
-      '<circle cx="400" cy="352" r="4" fill="#c6ff4f"/>' +
-      '</svg>';
+  function coverImg(w) {
+    var base = 'assets/img/photos/' + w.img;
+    var alt = state.lang === 'en' ? (w.altEn || '') : (w.altAr || '');
+    var sizes = '(max-width:640px) 92vw, (max-width:1080px) 46vw, 40vw';
+    return '<picture>' +
+      '<source type="image/avif" srcset="' + base + '-480.avif 480w, ' + base + '-960.avif 960w" sizes="' + sizes + '">' +
+      '<source type="image/webp" srcset="' + base + '-480.webp 480w, ' + base + '-960.webp 960w" sizes="' + sizes + '">' +
+      '<img src="' + base + '-480.jpg" width="480" height="320" alt="' + esc(alt) + '" loading="lazy" decoding="async">' +
+      '</picture>';
   }
 
   /* ---------------- renderers ---------------- */
@@ -190,7 +140,7 @@
       var cat = D.categories.filter(function (x) { return x.id === w.category; })[0];
       var catLabel = cat ? (state.lang === 'en' ? cat.en : cat.ar) : '';
       return '<button class="case' + lead + '" type="button" data-slug="' + esc(w.slug) + '" data-reveal style="--d:' + (i * 0.06) + 's" aria-label="' + esc(c.title) + '">' +
-        '<span class="case-cover">' + coverSVG(w) + '<span class="case-badge">' + esc(catLabel) + '</span></span>' +
+        '<span class="case-cover">' + coverImg(w) + '<span class="case-badge">' + esc(catLabel) + '</span></span>' +
         '<span class="case-body"><span class="case-text"><h3>' + esc(c.title) + '</h3>' +
         (lead ? '<span class="case-sum">' + esc(c.sum || '') + '</span>' : '') +
         '<span class="case-meta">' + esc(w.client) + ' <i></i> ' + esc(catLabel) + ' <i></i> ' + esc(w.year) + '</span></span>' +
@@ -391,32 +341,54 @@
     sections.forEach(function (s) { io.observe(s); });
   }
 
-  /* ---------------- hero cube ---------------- */
-  function initCube() {
-    var scene = $('#scene');
-    var cube = $('#cube');
-    if (!scene || !cube || reduced) return;
-    var tilt = document.createElement('div');
-    tilt.className = 'cube-tilt';
-    cube.parentNode.insertBefore(tilt, cube);
-    tilt.appendChild(cube);
-    if (window.matchMedia('(hover: none)').matches) return;
+  /* ---------------- hero stack: pointer depth + scroll parallax ---------------- */
+  function initStack() {
+    var stack = $('#stack');
+    if (!stack) return;
+    var hero = stack.closest('.hero') || stack;
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var inView = true;
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+      }, { rootMargin: '120px' }).observe(hero);
+    }
+
+    if (!reduced) {
+      var ticking = false;
+      var onScroll = function () {
+        if (ticking || !inView) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          ticking = false;
+          var r = hero.getBoundingClientRect();
+          var p = Math.max(-1, Math.min(1, -r.top / Math.max(1, r.height)));
+          stack.style.setProperty('--py', (p * 30).toFixed(1) + 'px');
+        });
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+
+    if (!fine || reduced) return;
 
     var raf = null;
-    scene.addEventListener('pointermove', function (e) {
+    hero.addEventListener('pointermove', function (e) {
       if (raf) return;
       raf = requestAnimationFrame(function () {
         raf = null;
-        var r = scene.getBoundingClientRect();
+        var r = stack.getBoundingClientRect();
         var px = (e.clientX - r.left) / r.width - 0.5;
         var py = (e.clientY - r.top) / r.height - 0.5;
-        tilt.style.setProperty('--ry', (px * 26).toFixed(2) + 'deg');
-        tilt.style.setProperty('--rx', (-py * 20).toFixed(2) + 'deg');
+        stack.style.setProperty('--ry', (px * 11).toFixed(2) + 'deg');
+        stack.style.setProperty('--rx', (-py * 8).toFixed(2) + 'deg');
       });
-    });
-    scene.addEventListener('pointerleave', function () {
-      tilt.style.setProperty('--ry', '0deg');
-      tilt.style.setProperty('--rx', '0deg');
+    }, { passive: true });
+
+    hero.addEventListener('pointerleave', function () {
+      stack.style.setProperty('--ry', '0deg');
+      stack.style.setProperty('--rx', '0deg');
     });
   }
 
@@ -446,7 +418,13 @@
       var c = pick(item);
       var cat = D.categories.filter(function (x) { return x.id === item.category; })[0];
       var catLabel = cat ? (state.lang === 'en' ? cat.en : cat.ar) : '';
-      $('#modalCover').innerHTML = coverSVG(item);
+      var mbase = 'assets/img/photos/' + item.img;
+      var malt = state.lang === 'en' ? (item.altEn || '') : (item.altAr || '');
+      $('#modalCover').innerHTML = '<picture>' +
+        '<source type="image/avif" srcset="' + mbase + '-480.avif 480w, ' + mbase + '-960.avif 960w" sizes="(max-width:820px) 100vw, 720px">' +
+        '<source type="image/webp" srcset="' + mbase + '-480.webp 480w, ' + mbase + '-960.webp 960w" sizes="(max-width:820px) 100vw, 720px">' +
+        '<img src="' + mbase + '-960.jpg" width="960" height="640" alt="' + esc(malt) + '" decoding="async">' +
+        '</picture>';
       $('#modalMeta').textContent = item.client + ' · ' + catLabel + ' · ' + item.year;
       $('#modalTitle').textContent = c.title;
       $('#modalSum').textContent = c.sum;
@@ -642,7 +620,7 @@
     observeReveals();
     initScroll();
     initActiveNav();
-    initCube();
+    initStack();
     initSpotlight();
     initModal();
     initMenu();
@@ -674,6 +652,7 @@
             return {
               slug: w.slug, client: w.clientAr || w.client || w.slug, clientEn: w.clientEn || w.client,
               category: w.category, year: String(w.year || ''), pattern: w.pattern || 'grid',
+              img: w.img || w.slug, altAr: w.altAr || '', altEn: w.altEn || '',
               c1: w.c1 || (w.palette && w.palette[0]) || '#c6ff4f',
               c2: w.c2 || (w.palette && w.palette[1]) || '#12a04b',
               ar: w.ar || { title: w.titleAr, sum: w.summaryAr, brief: w.briefAr, approach: w.approachAr, results: w.results || [], tags: w.tagsAr || w.tags || [] },

@@ -40,6 +40,7 @@ window.KHUTA = (function () {
     {
       slug: 'noor', client: 'نور', clientEn: 'Noor', category: 'identity', year: '2025',
       pattern: 'orb', c1: '#e9dfd0', c2: '#b49a72',
+      img: 'noor', altAr: 'أنبوب كريم عناية بالبشرة على قماش أخضر داكن', altEn: 'A skincare tube on dark green fabric',
       ar: {
         title: 'هوية نور للعناية بالبشرة',
         sum: 'علامة عناية بالبشرة تستحق رفوفًا أرقى من الرف الذي كانت عليه.',
@@ -60,6 +61,7 @@ window.KHUTA = (function () {
     {
       slug: 'rewaq', client: 'رواق', clientEn: 'Rewaq', category: 'campaign', year: '2025',
       pattern: 'frame', c1: '#cfd8c9', c2: '#7d8f74',
+      img: 'rewaq', altAr: 'واجهة مبنى سكني حديث بشرفات زجاجية', altEn: 'A modern residential building facade with glass balconies',
       ar: {
         title: 'إطلاق رواق السكني',
         sum: 'مشروع سكني في سوق مزدحم، وميزانية إعلانات أقل من نصف المنافسين.',
@@ -80,6 +82,7 @@ window.KHUTA = (function () {
     {
       slug: 'halawa', client: 'حلاوة', clientEn: 'Halawa', category: 'identity', year: '2024',
       pattern: 'stripes', c1: '#f0d9a8', c2: '#b07b3a',
+      img: 'halawa', altAr: 'طبق حلويات شرقية بالفستق والقطر', altEn: 'A platter of Middle Eastern sweets with pistachios',
       ar: {
         title: 'حلاوة: أربعون سنة بلغة جديدة',
         sum: 'علامة حلويات عمرها أربعون عامًا، ومحتاجة تدخل السوق بلغة اليوم من غير ما تفقد تاريخها.',
@@ -100,6 +103,7 @@ window.KHUTA = (function () {
     {
       slug: 'mada', client: 'مدى', clientEn: 'Mada', category: 'digital', year: '2026',
       pattern: 'grid', c1: '#bcd4ff', c2: '#5a7fd6',
+      img: 'mada', altAr: 'هاتف يعرض شاشة دفع إلكتروني على خلفية خضراء', altEn: 'A phone showing a payment screen on a green background',
       ar: {
         title: 'مدى: تجربة دفع أوضح',
         sum: 'تطبيق دفع كان يشرح نفسه أكثر من اللازم، ويفقد المستخدم في كل خطوة زايدة.',
@@ -120,6 +124,7 @@ window.KHUTA = (function () {
     {
       slug: 'oud', client: 'عود', clientEn: 'Oud', category: 'content', year: '2024',
       pattern: 'wave', c1: '#d9c3a5', c2: '#8a5f3c',
+      img: 'oud', altAr: 'قارورة عطر بملصق فارغ جاهز للتصميم', altEn: 'A perfume bottle with a blank label ready for design',
       ar: {
         title: 'عود: إطلاق أول إصدار',
         sum: 'عطور شرقية بمعايير عالمية، ومحتاج حملة إطلاق تحمل الثقل ده في أول عشر ثواني.',
@@ -140,6 +145,7 @@ window.KHUTA = (function () {
     {
       slug: 'sekka', client: 'سكة', clientEn: 'Sekka', category: 'campaign', year: '2026',
       pattern: 'lines', c1: '#c6ff4f', c2: '#2f7d4a',
+      img: 'sekka', altAr: 'سائق توصيل داخل شاحنته أثناء جولة العمل', altEn: 'A delivery driver at the wheel of his van',
       ar: {
         title: 'سكة: من سمعة إلى عملاء',
         sum: 'شركة لوجستيك معروفة في السوق، لكنها لم تكن تصل لأصحاب القرار في الشركات.',
