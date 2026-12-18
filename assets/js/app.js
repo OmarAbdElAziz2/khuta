@@ -91,7 +91,8 @@
     return '<picture>' +
       '<source type="image/avif" srcset="' + base + '-480.avif 480w, ' + base + '-960.avif 960w" sizes="' + sizes + '">' +
       '<source type="image/webp" srcset="' + base + '-480.webp 480w, ' + base + '-960.webp 960w" sizes="' + sizes + '">' +
-      '<img src="' + base + '-480.jpg" width="480" height="320" alt="' + esc(alt) + '" loading="lazy" decoding="async">' +
+      '<img src="' + base + '-480.jpg" width="480" height="320" alt="' + esc(alt) + '" loading="lazy" decoding="async"' +
+        ' onerror="this.onerror=null;this.src=\'assets/img/photos/studio-480.jpg\'">' +
       '</picture>';
   }
 
@@ -405,7 +406,7 @@
       upgrading = true;
       import('./hero3d.js').then(function (m) {
         mod = m;
-        m.start();                                         // first live frame draws under the video
+        m.start(video ? video.currentTime : 0);            // same frame the loop is showing
         stage.classList.add('is-live');
         setTimeout(function () {                            // crossfade done: the video can stop
           if (video) { try { video.pause(); } catch (e) {} }
@@ -549,7 +550,17 @@
       if (!wrap) return;
       wrap.classList.toggle('invalid', Boolean(msg));
       var em = wrap.querySelector('[data-err]');
-      if (em) em.textContent = msg || '';
+      if (em) {
+        em.textContent = msg || '';
+        if (msg) {
+          if (!em.id) em.id = 'err-' + (el.name || 'field');
+          el.setAttribute('aria-invalid', 'true');
+          el.setAttribute('aria-describedby', em.id);
+        } else {
+          el.removeAttribute('aria-invalid');
+          el.removeAttribute('aria-describedby');
+        }
+      }
     }
 
     function validate() {
