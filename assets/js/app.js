@@ -368,6 +368,17 @@
     function play() {
       if (!video || started) return;
       started = true;
+      /* the loop was rendered at the stage's own size, on the page's own pixels,
+         so its edge is the page's edge and there is nothing to align */
+      var small = window.matchMedia('(max-width: 860px)').matches;
+      var base = 'assets/video/hero-loop-' + (small ? '330' : '560');
+      if (small) video.setAttribute('poster', 'assets/img/cube/poster-330.jpg');
+      [['video/webm', base + '.webm'], ['video/mp4', base + '.mp4']].forEach(function (s) {
+        var el = document.createElement('source');
+        el.type = s[0]; el.src = s[1];
+        video.appendChild(el);
+      });
+      video.load();
       video.play().catch(function () { /* the poster is frame one, nothing lost */ });
     }
 
@@ -675,20 +686,8 @@
       Promise.all([API.getServices(), API.getWork()]).then(function (res) {
         var changed = false;
         if (res[0]) { state.services = res[0]; changed = true; }
-        if (res[1]) {
-          state.work = res[1].map(function (w) {
-            return {
-              slug: w.slug, client: w.clientAr || w.client || w.slug, clientEn: w.clientEn || w.client,
-              category: w.category, year: String(w.year || ''), pattern: w.pattern || 'grid',
-              img: w.img || w.slug, altAr: w.altAr || '', altEn: w.altEn || '',
-              c1: w.c1 || (w.palette && w.palette[0]) || '#c6ff4f',
-              c2: w.c2 || (w.palette && w.palette[1]) || '#12a04b',
-              ar: w.ar || { title: w.titleAr, sum: w.summaryAr, brief: w.briefAr, approach: w.approachAr, results: w.results || [], tags: w.tagsAr || w.tags || [] },
-              en: w.en || { title: w.titleEn, sum: w.summaryEn, brief: w.briefEn, approach: w.approachEn, results: w.results || [], tags: w.tagsEn || w.tags || [] }
-            };
-          });
-          changed = true;
-        }
+        // the API carries the studio's records, but the copy on the page is the
+        // honest version (directions, not client claims), so the local work data wins
         if (changed) { renderAll(); observeReveals(); }
       }).catch(function () {});
 

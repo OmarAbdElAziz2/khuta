@@ -84,7 +84,7 @@
 
     <nav class="nav" id="nav" aria-label="التنقل الرئيسي" data-i18n-aria="nav.label">
       <a href="#services" data-i18n="nav.services">خدماتنا</a>
-      <a href="#work" data-i18n="nav.work">أعمالنا</a>
+      <a href="#work" data-i18n="nav.work">اتجاهات</a>
       <a href="#about" data-i18n="nav.about">من نحن</a>
       <a href="#process" data-i18n="nav.process">منهجيتنا</a>
       <a href="#contact" data-i18n="nav.contact">تواصل معنا</a>
@@ -134,27 +134,20 @@
             <span data-i18n="cta.start">ابدأ مشروعك</span>
             <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
-          <a class="btn btn-ghost" href="#work" data-i18n="cta.work">شاهد أعمالنا</a>
+          <a class="btn btn-ghost" href="#work" data-i18n="cta.work">شاهد الاتجاهات</a>
         </div>
 
-        <dl class="facts reveal" data-reveal style="--d:.28s">
-          <div><dt data-i18n="facts.brands">علامة تجارية</dt><dd>46</dd></div>
-          <div><dt data-i18n="facts.projects">مشروعًا منجزًا</dt><dd>128</dd></div>
-          <div><dt data-i18n="facts.years">سنوات خبرة</dt><dd>9</dd></div>
-        </dl>
       </div>
 
       <div class="hero-visual reveal" data-reveal style="--d:.18s">
         <div class="stage" id="heroStage">
           <span class="stage-glow" aria-hidden="true"></span>
-          <video class="stage-poster" id="heroVideo" muted loop playsinline autoplay disablepictureinpicture preload="none"
-                 poster="assets/img/cube/poster-940.jpg" tabindex="-1"
+          <video class="stage-poster" id="heroVideo" muted loop playsinline
+                 disablepictureinpicture preload="none" tabindex="-1"
+                 poster="assets/img/cube/poster-560.jpg"
                  aria-label="مكعب مغلّف بهوية خطة: بطاقات مطبوعات على وجه، ونمط أخضر بخطوط قطرية على وجه آخر"
                  data-alt-ar="مكعب مغلّف بهوية خطة: بطاقات مطبوعات على وجه، ونمط أخضر بخطوط قطرية على وجه آخر"
-                 data-alt-en="A box wrapped in Khuta's identity: printed collateral on one face, a lime striped pattern on another">
-            <source src="assets/video/hero-loop.webm" type="video/webm">
-            <source src="assets/video/hero-loop.mp4" type="video/mp4">
-          </video>
+                 data-alt-en="A box wrapped in Khuta's identity: printed collateral on one face, a lime striped pattern on another"></video>
           <canvas id="heroCanvas" aria-hidden="true"></canvas>
 
         </div>
@@ -187,8 +180,8 @@
     <div class="wrap">
       <header class="sec-head split">
         <div>
-          <p class="kicker reveal" data-reveal><span>02</span><span data-i18n="nav.work">أعمالنا</span></p>
-          <h2 class="sec-title reveal" data-reveal style="--d:.06s" data-i18n="work.title">أعمال تتكلم بالأرقام.</h2>
+          <p class="kicker reveal" data-reveal><span>02</span><span>اتجاهات بصرية</span></p>
+          <h2 class="sec-title reveal" data-reveal style="--d:.06s" data-i18n="work.title">اتجاهات بصرية، لا قائمة عملاء.</h2>
         </div>
         <p class="sec-lead reveal" data-reveal style="--d:.12s" data-i18n="work.lead">
           حالات مختارة من هويات وحملات ومنتجات رقمية. اضغط أي حالة لترى الحكاية كاملة.
@@ -224,7 +217,7 @@
       <div class="about-art reveal" data-reveal style="--d:.1s">
         <div class="art-stack">
           <div class="art-card art-a">
-            <div class="art-top"><span class="art-k">EST. 2017</span><span class="art-dot"></span></div>
+            <div class="art-top"><span class="art-k">CAIRO</span><span class="art-dot"></span></div>
             <div class="art-mid"><span class="art-big">خطة</span><span class="art-rule"></span></div>
             <div class="art-bottom"><span class="art-tag">BRAND SYSTEM</span><span class="art-sub">CAIRO</span></div>
           </div>
@@ -232,7 +225,7 @@
             <picture>
               <source type="image/avif" srcset="assets/img/photos/studio-480.avif 480w, assets/img/photos/studio-960.avif 960w" sizes="(max-width:860px) 42vw, 19vw">
               <source type="image/webp" srcset="assets/img/photos/studio-480.webp 480w, assets/img/photos/studio-960.webp 960w" sizes="(max-width:860px) 42vw, 19vw">
-              <img src="assets/img/photos/studio-480.jpg" width="480" height="360" alt="فريق خطة في الاستوديو يراجع مسودات الهوية" data-alt-ar="فريق خطة في الاستوديو يراجع مسودات الهوية" data-alt-en="The Khuta team reviewing identity sketches in the studio" loading="lazy" decoding="async">
+              <img src="assets/img/photos/studio-480.jpg" width="480" height="360" alt="صورة توضيحية: مساحة عمل بتصميم ومسودات" data-alt-ar="صورة توضيحية: مساحة عمل بتصميم ومسودات" data-alt-en="Illustrative image: a design workspace with sketches" loading="lazy" decoding="async">
             </picture>
           </figure>
         </div>
@@ -261,7 +254,6 @@
 
   <section class="section proof">
     <div class="wrap">
-      <div class="stats reveal" data-reveal id="stats"></div>
       <ul class="why" id="why"></ul>
     </div>
   </section>
@@ -393,7 +385,7 @@
 
     <nav class="foot-nav" aria-label="روابط">
       <a href="#services" data-i18n="nav.services">خدماتنا</a>
-      <a href="#work" data-i18n="nav.work">أعمالنا</a>
+      <a href="#work" data-i18n="nav.work">اتجاهات</a>
       <a href="#about" data-i18n="nav.about">من نحن</a>
       <a href="#process" data-i18n="nav.process">منهجيتنا</a>
       <a href="#contact" data-i18n="nav.contact">تواصل معنا</a>
@@ -407,6 +399,8 @@
   <div class="wrap foot-bottom">
     <span>© <span id="year">2026</span> <span data-i18n="foot.rights">خطة. جميع الحقوق محفوظة.</span></span>
     <span data-i18n="foot.made">صُنع بعناية في القاهرة.</span>
+    <span class="foot-credit-name" data-i18n="foot.credit">تصميم وتطوير: عمر</span>
+    <a class="foot-credit" href="IMAGES.md">الصور من Pexels · المصادر والتراخيص</a>
   </div>
 </footer>
 
