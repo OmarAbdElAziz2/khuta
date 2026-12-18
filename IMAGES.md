@@ -13,8 +13,7 @@ two widths in AVIF, WebP and JPEG; the browser picks one through `srcset` and
 
 | File (base name) | Used on | Photographer | Source page | Licence |
 | --- | --- | --- | --- | --- |
-| `hero-brand` | Hero, main frame | Brett Jordan | https://www.pexels.com/photo/5045979/ | Pexels License |
-| `hero-pack` | Hero, small frame | Noemí Jiménez | https://www.pexels.com/photo/37663439/ | Pexels License |
+| `cube/stationery` | Hero 3D box, front face | Tirachard Kumtanom | https://www.pexels.com/photo/8490097/ | Pexels License |
 | `noor` | Work, case 01 (Noor skincare) | Vie Studio | https://www.pexels.com/photo/7005938/ | Pexels License |
 | `rewaq` | Work, case 02 (Rewaq residences) | Lennard | https://www.pexels.com/photo/18153132/ | Pexels License |
 | `halawa` | Work, case 03 (Halawa sweets) | Anthony Rahayel | https://www.pexels.com/photo/36355419/ | Pexels License |
@@ -36,6 +35,21 @@ client's own photography before this goes to a real client.
 | `hero-pack` | 320, 480, 800 | 1:1 |
 | case photos | 480, 960 | 3:2 |
 | `studio` | 480, 960 | 4:3 |
+
+## The hero object
+
+The hero box carries four faces: the stationery photograph above, plus three
+faces generated from the brand's own assets, not photographs:
+
+| File | Face | Made from |
+| --- | --- | --- |
+| `cube/face-logo-512.webp` | side and top | `mark.svg` + Tajawal lockup on a dark green field |
+| `cube/face-pattern-512.webp` | side | lime field, diagonal dark stripes, circular خ stamp |
+| `cube/face-type-512.webp` | side | Space Grotesk "Brand system / IDENTITY 2026" |
+
+They are rendered from `faces.html` at 512px and converted to WebP. The poster
+(`cube/poster-640`, `cube/poster-940`) is a still of the same scene, rendered
+from the live canvas, so the first paint and the 3D frame are identical.
 
 ## Rebuilding
 

@@ -355,28 +355,49 @@
 
     var mod = null;
     var requested = false;
+    var allowed = false;   // first paint is done and the browser is idle
+    var inView = false;
 
     function load() {
-      if (requested) return;
+      if (requested || !allowed) return;
       requested = true;
       import('./hero3d.js').then(function (m) {
         mod = m;
         stage.classList.add('is-live');
-        if (stage.dataset.inview === '1') m.start();
+        if (inView) m.start();
       }).catch(function () { /* poster is the page */ });
     }
 
+    function consider() {
+      if (!allowed) return;
+      if (inView) { if (mod) mod.start(); else load(); }
+      else if (mod) mod.stop();
+    }
+
+    /* The hero is above the fold, so an observer alone would fetch three.js while
+       the browser is still painting. Nothing is lost by waiting: the poster is
+       already the hero until the scene is ready. */
+    function allow() {
+      allowed = true;
+      consider();
+    }
+
+    function whenIdle() {
+      if ('requestIdleCallback' in window) requestIdleCallback(allow, { timeout: 1600 });
+      else setTimeout(allow, 700);
+    }
+
+    if (document.readyState === 'complete') whenIdle();
+    else window.addEventListener('load', whenIdle, { once: true });
+
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
-        var visible = entries[0].isIntersecting;
-        stage.dataset.inview = visible ? '1' : '0';
-        if (!visible) { if (mod) mod.stop(); return; }
-        if (mod) mod.start();
-        else if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 1200 });
-        else setTimeout(load, 320);
-      }, { rootMargin: '180px' }).observe(stage);
+        inView = entries[0].isIntersecting;
+        stage.dataset.inview = inView ? '1' : '0';
+        consider();
+      }, { rootMargin: '300px' }).observe(stage);
     } else {
-      load();
+      inView = true;
     }
   }
 

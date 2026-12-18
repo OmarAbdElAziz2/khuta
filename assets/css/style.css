@@ -255,7 +255,7 @@ body.menu-open .menu-btn span:last-child{transform:rotate(-45deg)}
 
 /* hero stage: a poster that paints first, a real 3D scene on top when the device can afford it */
 .hero-visual{display:grid;place-items:center;min-height:420px}
-.stage{position:relative;width:min(470px,84vw);aspect-ratio:1;display:grid;place-items:center}
+.stage{position:relative;width:min(560px,86vw);aspect-ratio:1;display:grid;place-items:center}
 .stage-glow{
   position:absolute;inset:auto 2% -6% 2%;height:56%;border-radius:50%;z-index:0;
   background:radial-gradient(circle,rgba(198,255,79,.22),rgba(18,160,75,.1) 45%,transparent 70%);
