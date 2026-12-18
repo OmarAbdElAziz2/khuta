@@ -341,55 +341,43 @@
     sections.forEach(function (s) { io.observe(s); });
   }
 
-  /* ---------------- hero stack: pointer depth + scroll parallax ---------------- */
-  function initStack() {
-    var stack = $('#stack');
-    if (!stack) return;
-    var hero = stack.closest('.hero') || stack;
-    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    var inView = true;
+  /* ---------------- hero 3D: poster first, scene only when it is worth it ---------------- */
+  function initHero3d() {
+    var stage = $('#heroStage');
+    if (!stage) return;
+
+    var conn = navigator.connection || {};
+    var mem = navigator.deviceMemory || 4;
+    var lowPower = mem <= 1 || conn.saveData === true ||
+      conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g';
+    if (reduced || lowPower) return;                       // the poster stays
+    window.__hero3dTight = mem <= 2;                       // small device: render at 1x
+
+    var mod = null;
+    var requested = false;
+
+    function load() {
+      if (requested) return;
+      requested = true;
+      import('./hero3d.js').then(function (m) {
+        mod = m;
+        stage.classList.add('is-live');
+        if (stage.dataset.inview === '1') m.start();
+      }).catch(function () { /* poster is the page */ });
+    }
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
-        inView = entries[0].isIntersecting;
-      }, { rootMargin: '120px' }).observe(hero);
+        var visible = entries[0].isIntersecting;
+        stage.dataset.inview = visible ? '1' : '0';
+        if (!visible) { if (mod) mod.stop(); return; }
+        if (mod) mod.start();
+        else if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 1200 });
+        else setTimeout(load, 320);
+      }, { rootMargin: '180px' }).observe(stage);
+    } else {
+      load();
     }
-
-    if (!reduced) {
-      var ticking = false;
-      var onScroll = function () {
-        if (ticking || !inView) return;
-        ticking = true;
-        requestAnimationFrame(function () {
-          ticking = false;
-          var r = hero.getBoundingClientRect();
-          var p = Math.max(-1, Math.min(1, -r.top / Math.max(1, r.height)));
-          stack.style.setProperty('--py', (p * 30).toFixed(1) + 'px');
-        });
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-    }
-
-    if (!fine || reduced) return;
-
-    var raf = null;
-    hero.addEventListener('pointermove', function (e) {
-      if (raf) return;
-      raf = requestAnimationFrame(function () {
-        raf = null;
-        var r = stack.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width - 0.5;
-        var py = (e.clientY - r.top) / r.height - 0.5;
-        stack.style.setProperty('--ry', (px * 11).toFixed(2) + 'deg');
-        stack.style.setProperty('--rx', (-py * 8).toFixed(2) + 'deg');
-      });
-    }, { passive: true });
-
-    hero.addEventListener('pointerleave', function () {
-      stack.style.setProperty('--ry', '0deg');
-      stack.style.setProperty('--rx', '0deg');
-    });
   }
 
   /* ---------------- service spotlight ---------------- */
@@ -620,7 +608,7 @@
     observeReveals();
     initScroll();
     initActiveNav();
-    initStack();
+    initHero3d();
     initSpotlight();
     initModal();
     initMenu();
